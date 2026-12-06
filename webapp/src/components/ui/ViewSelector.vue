@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ViewGridIcon, ViewListIcon } from '@/components/icons';
+import { useI18n } from 'vue-i18n';
 import Button from './Button.vue';
+
+const { t } = useI18n();
 
 interface Props {
   currentView: 'list' | 'card';
@@ -23,7 +26,7 @@ defineProps<Props>();
           ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-white shadow-sm'
           : '',
       ]"
-      :title="'List view'"
+      :title="t('views.list_view')"
     >
       <ViewListIcon class="h-5 w-5" />
     </Button>
@@ -36,7 +39,7 @@ defineProps<Props>();
           ? 'bg-white dark:bg-gray-600 text-gray-900 dark:text-white shadow-sm'
           : '',
       ]"
-      :title="'Card view'"
+      :title="t('views.card_view')"
     >
       <ViewGridIcon class="h-5 w-5" />
     </Button>
