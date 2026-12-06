@@ -9,6 +9,7 @@ const { t, locale } = useI18n();
 
 const languages = [
   { code: 'en' as SupportedLocale, name: 'English' },
+  { code: 'zh' as SupportedLocale, name: '简体中文' },
   { code: 'es' as SupportedLocale, name: 'Español' },
   { code: 'fr' as SupportedLocale, name: 'Français' },
   { code: 'de' as SupportedLocale, name: 'Deutsch' },
