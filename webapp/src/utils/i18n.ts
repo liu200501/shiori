@@ -4,24 +4,26 @@ import es from '@/locales/es.json';
 import fr from '@/locales/fr.json';
 import de from '@/locales/de.json';
 import ja from '@/locales/ja.json';
+import zh from '@/locales/zh.json';
 
 // Define supported languages
-export type SupportedLocale = 'en' | 'es' | 'fr' | 'de' | 'ja';
+export type SupportedLocale = 'en' | 'es' | 'fr' | 'de' | 'ja' | 'zh';
+
+export const SUPPORTED_LOCALES: SupportedLocale[] = ['en', 'es', 'fr', 'de', 'ja', 'zh'];
+
+const isSupportedLocale = (lang: string): lang is SupportedLocale =>
+  (SUPPORTED_LOCALES as string[]).includes(lang);
 
 // Get the browser language or use English as fallback
 const getBrowserLanguage = (): SupportedLocale => {
   const browserLang = navigator.language?.split('-')[0] || 'en';
-  return ['en', 'es', 'fr', 'de', 'ja'].includes(browserLang)
-    ? (browserLang as SupportedLocale)
-    : 'en';
+  return isSupportedLocale(browserLang) ? browserLang : 'en';
 };
 
 // Get the stored language preference or use browser language
 const getStoredLanguage = (): SupportedLocale => {
   const storedLang = localStorage.getItem('shiori-language');
-  return storedLang && ['en', 'es', 'fr', 'de', 'ja'].includes(storedLang)
-    ? (storedLang as SupportedLocale)
-    : getBrowserLanguage();
+  return storedLang && isSupportedLocale(storedLang) ? storedLang : getBrowserLanguage();
 };
 
 // Create the i18n instance
@@ -35,6 +37,7 @@ const i18n = createI18n({
     fr,
     de,
     ja,
+    zh,
   },
 });
 
